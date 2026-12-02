@@ -184,9 +184,15 @@ Import and review your LinkedIn profile.
 
 - **Before import:** an upload form plus a short guide on where to get the ZIP
   from LinkedIn.
-- **Upload** the LinkedIn data-export `.zip` and it's parsed locally (nothing
-  is sent to LinkedIn) and stored in `state.db`. A success or error banner
-  confirms the result.
+- **Upload** the LinkedIn data-export `.zip`, or a résumé `.pdf`. Both are read
+  locally and stored in `state.db`; nothing is sent to LinkedIn. A success or
+  error banner confirms the result.
+- **PDF options:** the text is stored as-is. Tick "have the LLM read the
+  headline and skills" to also get a headline and skills (for the gaps page
+  and note personalization). The box is ticked by default with local Ollama.
+  With a cloud `[llm]` provider it's unticked and a warning names the endpoint:
+  ticking it sends the PDF text there. The re-rank already sends your profile
+  to that provider, so this is one more call of the same kind.
 - **After import:** your headline, skills, import date, and the exact profile
   text that feeds the re-rank and note drafting — plus a re-import form to
   refresh it.
