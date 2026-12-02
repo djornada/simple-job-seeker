@@ -38,12 +38,8 @@ Which job boards to pull from, and their per-source settings.
 
 ```toml
 [sources]
-enabled = ["remoteok", "remotive", "wwr", "hn", "freehire"]
+enabled = ["remoteok", "remotive", "hn", "freehire"]
 remotive_searches = ["react", "frontend", "full stack", "node"]
-wwr_feeds = [
-    "https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss",
-    "https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss",
-]
 freehire_searches = ["react", "frontend", "full stack", "node"]
 freehire_regions = ["latam", "global"]
 freehire_countries = ["br"]
@@ -53,9 +49,8 @@ freehire_skip = ["remotive", "whatjobs"]
 
 | Key | Meaning |
 | --- | --- |
-| `enabled` | The active sources. Available: `remoteok`, `remotive`, `wwr`, `hn` (Hacker News "Who is hiring?"), `freehire` (freehire.me, one API over ~50 ATS boards: Greenhouse, Lever, Ashby, Gupy, GetOnBrd…). Remove one to disable it. |
+| `enabled` | The active sources. Available: `remoteok`, `remotive`, `hn` (Hacker News "Who is hiring?"), `freehire` (freehire.me, one API over ~50 ATS boards: Greenhouse, Lever, Ashby, Gupy, GetOnBrd…). Remove one to disable it. |
 | `remotive_searches` | Search terms queried against the Remotive API. |
-| `wwr_feeds` | We Work Remotely RSS category feeds to read. |
 | `freehire_searches` | Search terms queried against freehire.me (remote roles only, 50 per term). |
 | `freehire_regions` / `freehire_countries` | freehire's resolved geography (`latam`, `global`, `eu`, …; ISO alpha-2 codes), OR'd into one filter. A job tagged `global` or `br` gets "Worldwide"/"Brazil" appended to its location so `brazil_friendly_only` sees it; a bare LATAM country doesn't. |
 | `freehire_days` | Only postings from the last N days. |
