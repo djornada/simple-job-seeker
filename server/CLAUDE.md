@@ -138,8 +138,13 @@ component (e.g. `extension/`).
   whether it's set, never the key). The facade re-exports all three.
 - profile/ — resume ingestion package, one concern per module (mirrors
   sources/ and db/): `parse.py` builds the profile from the export ZIP,
-  `ingest.py` persists it, `cli.py` is the `python -m profile import
-  <export.zip>` / `show` CLI (via `__main__.py`). The facade re-exports
+  `pdf.py` extracts plain text from a résumé PDF (pypdf, imported lazily so
+  the ZIP path has no dependency), `skills.py` is the opt-in LLM pass that
+  adds headline + skills to a PDF import (`llm_warning` names a cloud
+  endpoint), `errors.py` holds `ProfileError`, `ingest.py` persists either
+  (`ingest` for ZIP, `ingest_pdf` for PDF), `cli.py` is the `python -m
+  profile import <export.zip|cv.pdf> [--llm]` / `show` CLI (via
+  `__main__.py`). The facade re-exports
   `ingest`/`ProfileError`/`build_profile`; `ingest(source)` takes a path or
   file-like object. Reads a LinkedIn data-export ZIP from local disk (nothing
   touches LinkedIn), builds a full profile text (every position, untruncated),
@@ -247,9 +252,12 @@ component (e.g. `extension/`).
   data about real people).
 
 ## Conventions
-- Pure stdlib, no dependencies.
+- Stdlib only, except `pypdf` (`server/requirements.txt`), used solely by
+  the PDF résumé import.
 - Python 3.11+ (uses tomllib).
 - Surgical edits, no rewrites.
+- Tests: `cd server && python3 -m unittest discover -s tests -v` (stdlib
+  unittest, temp state.db; PDF cases need pypdf and skip without it).
 
 ## Owner context
 Senior SWE / Tech Lead, stack React/Next/TS/Node/NestJS, based in Brazil,
