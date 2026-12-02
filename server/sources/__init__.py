@@ -18,13 +18,12 @@ from __future__ import annotations
 
 import sys
 
-from . import freehire, hn, remoteok, remotive, wwr
+from . import freehire, hn, remoteok, remotive
 from .base import Job, http_is_live, is_linkedin, strip_html
 
 REGISTRY = {
     "remoteok": remoteok.fetch,
     "remotive": remotive.fetch,
-    "wwr": wwr.fetch,
     "hn": hn.fetch,
     "freehire": freehire.fetch,
 }
@@ -32,7 +31,6 @@ REGISTRY = {
 LIVENESS = {
     "remoteok": http_is_live,
     "remotive": http_is_live,
-    "wwr": wwr.is_live,
     "hn": hn.is_live,
     "freehire": http_is_live,
 }

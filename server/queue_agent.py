@@ -2,7 +2,7 @@
 """
 Daily LinkedIn target queue builder.
 
-Fetches remote job boards (RemoteOK, Remotive, We Work Remotely), filters
+Fetches remote job boards (RemoteOK, Remotive), filters
 roles that match your profile, deduplicates against a local SQLite state,
 and emits a daily queue of companies with prebuilt LinkedIn search links.
 

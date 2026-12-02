@@ -7,12 +7,8 @@ company_cooldown_days = 30    # don't re-queue the same company within N days
 people_roles = ["Technical Recruiter", "Engineering Manager"]
 
 [sources]
-enabled = ["remoteok", "remotive", "wwr", "hn", "freehire"]  # hn = HN "Who is hiring?"
+enabled = ["remoteok", "remotive", "hn", "freehire"]  # hn = HN "Who is hiring?"
 remotive_searches = ["react", "frontend", "full stack", "node"]
-wwr_feeds = [
-    "https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss",
-    "https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss",
-]
 # freehire.me: one API over ~50 ATS boards (Greenhouse, Lever, Ashby, Gupy...).
 # Remote roles only; regions and countries are OR'd into one location filter.
 freehire_searches = ["react", "frontend", "full stack", "node"]
