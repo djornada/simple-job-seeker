@@ -31,7 +31,7 @@ judgment over text is needed, and only if you configure one:
 | Language, eligibility and region gates | No | Rules over the posting text |
 | Keyword scoring and per-company dedup | No | Deterministic scoring |
 | Checking whether a posting has expired | No | HTTP status or the board's API |
-| Building LinkedIn and ATS search links | No | URL construction |
+| Building LinkedIn and Google x-ray links | No | URL construction |
 | Importing your LinkedIn export | No | Parsing a local ZIP |
 | Résumé fit re-rank (optional) | Yes | Judges skills and experience against the posting; needs an imported résumé |
 | Connection note drafts (optional) | Yes | Writes a short note in your voice |

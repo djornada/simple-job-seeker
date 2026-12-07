@@ -40,7 +40,7 @@ for a senior full-stack profile hiring from Brazil, so make it yours first:
 | Section                           | What it controls                                                                                                                          |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `[targets]`                       | Queue size, company cooldown, and which LinkedIn people searches each card gets (recruiters, EMs…)                                        |
-| `[sources]`                       | Job boards to pull from (RemoteOK, Remotive, We Work Remotely, HN "Who is hiring?", freehire.me) and their search terms                   |
+| `[sources]`                       | Job boards to pull from (RemoteOK, Remotive, HN "Who is hiring?", freehire.me) and their search terms                   |
 | `[filters]`                       | Keyword scoring: a role keyword must match the title, stack keywords add points, exclude keywords reject; Brazil-friendly location filter |
 | `[gates]`                         | Rejects postings you can't be hired for — required languages, citizenship or clearance, region-only — before any LLM call                 |
 | `[resume]` / `[resume.weights]`   | Résumé-fit re-rank: how many jobs the LLM judges, the score cut, your career goals, the weight of each fit dimension                      |
@@ -70,7 +70,7 @@ python3 queue_agent.py --recheck   # mark archived postings that were taken down
 
 Each run:
 
-1. Fetches RemoteOK (JSON API), Remotive (API), We Work Remotely (RSS),
+1. Fetches RemoteOK (JSON API), Remotive (API),
    HN "Who is hiring?" and freehire.me (one API over ~50 ATS boards)
 2. Scores jobs: role keyword in title required; stack keywords add points
 3. Drops non-Brazil-friendly locations (`brazil_friendly_only`) and,
@@ -166,8 +166,7 @@ The queue lands in `queues/` either way, so you can read it whenever.
 `--recheck` re-visits archived postings on their own boards (never
 LinkedIn: those are skipped without a request, and a board redirect to
 LinkedIn isn't followed), one second apart. A 404/410 marks the posting
-expired; HN asks Algolia whether the comment still exists, and WWR counts
-a redirect to its homepage as gone. Anything else (403, 5xx, timeouts)
+expired; HN asks Algolia whether the comment still exists. Anything else (403, 5xx, timeouts)
 just records the check. Expired jobs get an "expired" chip on queue cards,
 the saved posting and `/applications`, and sort last on the queue page.
 
