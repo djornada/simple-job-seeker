@@ -239,7 +239,7 @@ port = 3000
 | Key | Meaning |
 | --- | --- |
 | `host` | Bind address. **Leave as `127.0.0.1`** — the app is not meant to be network-exposed. |
-| `port` | Port for `python -m webapp`. If you change it, change the extension's **Server URL** too. |
+| `port` | Port for `uv run -m webapp`. If you change it, change the extension's **Server URL** too. |
 
 ## `[llm]`
 

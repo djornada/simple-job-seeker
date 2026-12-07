@@ -1,0 +1,12 @@
+[project]
+name = "simple-job-seeker"
+version = "0.1.0"
+description = "Daily remote-job outreach queue: collection, scoring, SQLite state and a local web UI."
+requires-python = ">=3.11"
+dependencies = [
+    "pypdf>=5",
+]
+
+[tool.uv]
+# Scripts run in place (queue_agent.py, python -m webapp); nothing to build.
+package = false

@@ -6,6 +6,7 @@ cron.log
 .env
 *.zip
 # not needed at runtime
+.venv/
 __pycache__/
 *.pyc
 .serena/

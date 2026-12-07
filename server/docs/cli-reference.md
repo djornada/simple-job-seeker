@@ -17,7 +17,7 @@ tools share the same `state.db`, so you can mix and match freely.
 Build today's queue: fetch, score, filter, dedupe, and emit.
 
 ```bash
-python queue_agent.py [--notes] [--dry-run] [--stats] [-n N]
+uv run queue_agent.py [--notes] [--dry-run] [--stats] [-n N]
 ```
 
 | Flag | Effect |
@@ -31,10 +31,10 @@ On a normal run it prints the queue, writes `queues/<date>.md`, and records
 state. Examples:
 
 ```bash
-python queue_agent.py                # today's queue, persisted
-python queue_agent.py --notes        # ...with drafted connection notes
-python queue_agent.py -n 5 --dry-run # preview 5 targets, change nothing
-python queue_agent.py --stats        # just the numbers
+uv run queue_agent.py                # today's queue, persisted
+uv run queue_agent.py --notes        # ...with drafted connection notes
+uv run queue_agent.py -n 5 --dry-run # preview 5 targets, change nothing
+uv run queue_agent.py --stats        # just the numbers
 ```
 
 A dead job board logs a warning and is skipped — it never kills the run.
@@ -46,11 +46,11 @@ A dead job board logs a warning and is skipped — it never kills the run.
 Log every touchpoint; never lose a follow-up.
 
 ```bash
-python tracker.py add <company> [--person NAME] [--action A] [--note TEXT] [--followup DAYS]
-python tracker.py due
-python tracker.py done <id>
-python tracker.py board
-python tracker.py history <company>
+uv run tracker.py add <company> [--person NAME] [--action A] [--note TEXT] [--followup DAYS]
+uv run tracker.py due
+uv run tracker.py done <id>
+uv run tracker.py board
+uv run tracker.py history <company>
 ```
 
 **Actions** (the funnel, in order):
@@ -69,12 +69,12 @@ python tracker.py history <company>
 `Acme` becomes `Acme Corp` if that's the only match. Examples:
 
 ```bash
-python tracker.py add "Acme Corp" --person "Jane Doe" --action connected --followup 5
-python tracker.py add Acme --action replied --note "asked for my CV" --followup 2
-python tracker.py due
-python tracker.py done 3
-python tracker.py board
-python tracker.py history Acme
+uv run tracker.py add "Acme Corp" --person "Jane Doe" --action connected --followup 5
+uv run tracker.py add Acme --action replied --note "asked for my CV" --followup 2
+uv run tracker.py due
+uv run tracker.py done 3
+uv run tracker.py board
+uv run tracker.py history Acme
 ```
 
 ---
@@ -85,9 +85,9 @@ Import your LinkedIn résumé so the queue ranks by real fit and notes reference
 your actual experience.
 
 ```bash
-python -m profile import <export.zip>
-python -m profile import <cv.pdf> [--llm]   # --llm: LLM extracts headline + skills
-python -m profile show
+uv run -m profile import <export.zip>
+uv run -m profile import <cv.pdf> [--llm]   # --llm: LLM extracts headline + skills
+uv run -m profile show
 ```
 
 | Command | What it does |
@@ -96,8 +96,8 @@ python -m profile show
 | `show` | Print the stored profile — headline, skills, positions, import date. |
 
 ```bash
-python -m profile import ~/Downloads/Complete_LinkedInDataExport.zip
-python -m profile show
+uv run -m profile import ~/Downloads/Complete_LinkedInDataExport.zip
+uv run -m profile show
 ```
 
 The ZIP is read locally only — nothing is sent to LinkedIn. Where to get it
@@ -110,7 +110,7 @@ and what it changes: [Résumé matching](resume-matching.md).
 Serve the local web UI.
 
 ```bash
-python -m webapp
+uv run -m webapp
 ```
 
 Binds to `[web] host`:`[web] port` (default `127.0.0.1:3000`). Full tour:

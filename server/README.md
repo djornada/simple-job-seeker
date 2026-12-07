@@ -1,6 +1,8 @@
 # Requirements
 
-Python 3.11+. Stdlib only, except `pypdf` for PDF résumé import: `pip install -r server/requirements.txt`.
+Python 3.11+ and [uv](https://docs.astral.sh/uv/). Stdlib only, except
+`pypdf` for PDF résumé import; `uv run` installs it into `server/.venv` on
+first use (or run `uv sync` up front).
 Optional: an LLM for `--notes`, résumé fit and keyword checks — a local
 [Ollama](https://ollama.com) by default, or any OpenAI-compatible endpoint
 (see `[llm]` in [Configuration](docs/configuration.md#llm)).
@@ -14,8 +16,8 @@ in `config.toml` to match.
 ```sh
 cd server
 $EDITOR config.toml          # your roles, stack and languages (see Configuration)
-python3 queue_agent.py       # build today's queue
-python3 -m webapp            # local web UI at http://127.0.0.1:3000
+uv run queue_agent.py       # build today's queue
+uv run -m webapp            # local web UI at http://127.0.0.1:3000
 ```
 
 Both share the same `state.db`. Import your LinkedIn export on the web UI's
@@ -60,12 +62,12 @@ API keys never go in `config.toml` (it's committed). Put them in
 ## Usage
 
 ```sh
-python3 queue_agent.py             # build today's queue
-python3 queue_agent.py --notes     # + draft <200 char connection notes (Ollama)
-python3 queue_agent.py -n 5        # smaller queue
-python3 queue_agent.py --dry-run   # preview without saving state
-python3 queue_agent.py --stats     # pipeline stats
-python3 queue_agent.py --recheck   # mark archived postings that were taken down
+uv run queue_agent.py             # build today's queue
+uv run queue_agent.py --notes     # + draft <200 char connection notes (Ollama)
+uv run queue_agent.py -n 5        # smaller queue
+uv run queue_agent.py --dry-run   # preview without saving state
+uv run queue_agent.py --stats     # pipeline stats
+uv run queue_agent.py --recheck   # mark archived postings that were taken down
 ```
 
 Each run:
@@ -100,12 +102,12 @@ in `people_roles`, and a Google x-ray search as fallback.
 never lose a follow-up:
 
 ```sh
-python3 tracker.py add "Acme Corp" --person "Jane Doe" --action connected --followup 5
-python3 tracker.py add acme --action replied --note "asked for CV" --followup 2
-python3 tracker.py due          # follow-ups due or overdue
-python3 tracker.py done 3       # close follow-up #3
-python3 tracker.py board        # pipeline by latest stage
-python3 tracker.py history acme # full timeline for one company
+uv run tracker.py add "Acme Corp" --person "Jane Doe" --action connected --followup 5
+uv run tracker.py add acme --action replied --note "asked for CV" --followup 2
+uv run tracker.py due          # follow-ups due or overdue
+uv run tracker.py done 3       # close follow-up #3
+uv run tracker.py board        # pipeline by latest stage
+uv run tracker.py history acme # full timeline for one company
 ```
 
 Actions: `visited`, `connected`, `messaged`, `replied`, `meeting`,
@@ -120,12 +122,12 @@ goes quiet. Nothing is ever sent for you: a follow-up is something you
 write yourself, then record.
 
 ```sh
-python3 tracker.py apply acme "Senior Frontend Engineer" --url https://...
-python3 tracker.py move 3 interview --note "call with the EM on Tuesday"
-python3 tracker.py followup 3   # you followed up: resets the quiet clock
-python3 tracker.py apps         # open applications (--all: finals too)
-python3 tracker.py stale        # quiet long enough to follow up
-python3 tracker.py sweep        # quiet too long → no_response (asks y/N)
+uv run tracker.py apply acme "Senior Frontend Engineer" --url https://...
+uv run tracker.py move 3 interview --note "call with the EM on Tuesday"
+uv run tracker.py followup 3   # you followed up: resets the quiet clock
+uv run tracker.py apps         # open applications (--all: finals too)
+uv run tracker.py stale        # quiet long enough to follow up
+uv run tracker.py sweep        # quiet too long → no_response (asks y/N)
 ```
 
 - Statuses: open `applied → interview → offer`, forward only; final
@@ -156,10 +158,13 @@ connection sent (with `--followup 5`), and `tracker.py due` every morning.
 
 ```cron
 # weekdays at 8:30
-30 8 * * 1-5 cd /path/to/simple-job-seeker/server && python3 queue_agent.py > /dev/null 2>> cron.log
+30 8 * * 1-5 cd /path/to/simple-job-seeker/server && uv run queue_agent.py > /dev/null 2>> cron.log
 # daily at 7:00: re-check archived postings, mark the ones taken down
-0 7 * * * cd /path/to/simple-job-seeker/server && python3 queue_agent.py --recheck >> cron.log 2>&1
+0 7 * * * cd /path/to/simple-job-seeker/server && uv run queue_agent.py --recheck >> cron.log 2>&1
 ```
+
+Cron's `PATH` is minimal; if `uv` isn't found, use its full path
+(`which uv`, often `~/.local/bin/uv`).
 
 The queue lands in `queues/` either way, so you can read it whenever.
 
@@ -180,7 +185,7 @@ and default.
 ### Résumé fit
 
 Once you've imported your LinkedIn export (`/profile` page or
-`python3 -m profile import <export.zip>`), the LLM scores each shortlisted
+`uv run -m profile import <export.zip>`), the LLM scores each shortlisted
 job 0–100 on four dimensions: **skills**, **experience**, **culture** and
 **career**, and lists up to 3 strengths, 3 gaps and 5 missing skills. The
 overall score is their weighted average, computed by the pipeline rather

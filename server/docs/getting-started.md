@@ -7,7 +7,9 @@ This gets you from a fresh clone to your first daily queue in a few minutes.
 ## Requirements
 
 - **Python 3.11+** (the tool uses `tomllib`; it runs happily on 3.14).
-- **No pip installs.** Everything runs on the Python standard library.
+- **[uv](https://docs.astral.sh/uv/)** to run it. Everything runs on the
+  Python standard library except `pypdf` (PDF résumé import), which `uv run`
+  installs into `.venv` on first use.
 - **Optional: [Ollama](https://ollama.com)** running locally — only needed for
   the AI features (draft connection notes and the résumé-based re-rank).
   Without it, everything else works; those features simply switch off.
@@ -19,7 +21,8 @@ git clone <your-repo-url> simple-job-seeker
 cd simple-job-seeker/server
 ```
 
-Nothing to build or install.
+Nothing to build. Optionally run `uv sync` now; otherwise the first `uv run`
+does it.
 
 ## 2. Configure
 
@@ -40,7 +43,7 @@ Full walkthrough: [Configuration](configuration.md).
 ### From the terminal
 
 ```bash
-python queue_agent.py
+uv run queue_agent.py
 ```
 
 This fetches the enabled job boards, scores and filters roles, dedupes to one
@@ -50,15 +53,15 @@ and records state in `state.db`.
 Useful flags (full list in the [CLI reference](cli-reference.md)):
 
 ```bash
-python queue_agent.py --dry-run   # print, but don't persist anything
-python queue_agent.py -n 5        # just 5 targets today
-python queue_agent.py --stats     # pipeline stats, then exit
+uv run queue_agent.py --dry-run   # print, but don't persist anything
+uv run queue_agent.py -n 5        # just 5 targets today
+uv run queue_agent.py --stats     # pipeline stats, then exit
 ```
 
 ### From the web UI
 
 ```bash
-python -m webapp
+uv run -m webapp
 ```
 
 Open the printed address (by default **http://127.0.0.1:3000**) and click
@@ -79,7 +82,7 @@ ollama pull qwen3:8b
 Then:
 
 ```bash
-python queue_agent.py --notes     # also draft connection notes
+uv run queue_agent.py --notes     # also draft connection notes
 ```
 
 or tick **draft notes** before building in the web UI.
@@ -90,7 +93,7 @@ Import your LinkedIn data export and the queue starts ranking by *real fit*,
 not just keywords, and connection notes reference your actual experience.
 
 - Web: open the **Résumé** tab and upload the ZIP.
-- CLI: `python -m profile import ~/Downloads/YourExport.zip`
+- CLI: `uv run -m profile import ~/Downloads/YourExport.zip`
 
 Details and how to get the ZIP: [Résumé matching](resume-matching.md).
 
@@ -99,7 +102,7 @@ Details and how to get the ZIP: [Résumé matching](resume-matching.md).
 `queue_agent.py` is a natural cron job. For example, weekdays at 8am:
 
 ```cron
-0 8 * * 1-5  cd /path/to/simple-job-seeker/server && /usr/bin/python3 queue_agent.py --notes >> cron.log 2>&1
+0 8 * * 1-5  cd /path/to/simple-job-seeker/server && uv run queue_agent.py --notes >> cron.log 2>&1
 ```
 
 Then just open the web UI whenever you sit down to work the list.
