@@ -86,6 +86,7 @@ your actual experience.
 
 ```bash
 python -m profile import <export.zip>
+python -m profile import <cv.pdf> [--llm]   # --llm: LLM extracts headline + skills
 python -m profile show
 ```
 

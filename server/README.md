@@ -1,6 +1,6 @@
 # Requirements
 
-Python 3.11+ (stdlib only — no pip install needed).
+Python 3.11+. Stdlib only, except `pypdf` for PDF résumé import: `pip install -r server/requirements.txt`.
 Optional: an LLM for `--notes`, résumé fit and keyword checks — a local
 [Ollama](https://ollama.com) by default, or any OpenAI-compatible endpoint
 (see `[llm]` in [Configuration](docs/configuration.md#llm)).

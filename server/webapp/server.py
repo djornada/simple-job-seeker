@@ -256,12 +256,17 @@ class Handler(BaseHTTPRequestHandler):
         self.redirect(f"/?date={today}")
 
     def post_import(self, raw: bytes, content_type: str) -> None:
-        data = parse_multipart(content_type, raw).get("resume")
+        fields = parse_multipart(content_type, raw)
+        data = fields.get("resume")
         if not data:
             self.redirect("/profile?err=" + urllib.parse.quote("no file selected"))
             return
         try:
-            profile.ingest(io.BytesIO(data))
+            if profile.is_pdf(data):
+                profile.ingest_pdf(io.BytesIO(data), load_config(),
+                                   use_llm=fields.get("use_llm") == b"1")
+            else:
+                profile.ingest(io.BytesIO(data))
         except zipfile.BadZipFile:
             self.redirect("/profile?err=" + urllib.parse.quote("not a ZIP archive"))
             return

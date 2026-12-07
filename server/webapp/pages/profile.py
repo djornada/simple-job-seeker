@@ -1,23 +1,36 @@
-"""`/profile` — view the imported résumé, upload/replace the export ZIP."""
+"""`/profile` — view the imported résumé, upload/replace the export ZIP or a PDF."""
 from __future__ import annotations
 
 import json
 
+from profile.skills import llm_warning
+from utils import load_config
+
 from ..layout import page
 from ..state import db, esc
 
-UPLOAD_FORM = """
+
+def upload_form(cfg: dict) -> str:
+    warn = llm_warning(cfg)
+    # Local Ollama: LLM pass on by default. Cloud endpoint: off until ticked.
+    checked = "" if warn else " checked"
+    warning = f'<p class="banner err full">{esc(warn)}</p>' if warn else ""
+    return f"""
 <form class="logform" method="post" action="/import" enctype="multipart/form-data">
-  <label class="full">LinkedIn data export (.zip)
-    <input type="file" name="resume" accept=".zip,application/zip" required>
+  <label class="full">Résumé or LinkedIn data export (.pdf or .zip)
+    <input type="file" name="resume" accept=".pdf,application/pdf,.zip,application/zip" required>
   </label>
+  <label class="full"><input type="checkbox" name="use_llm" value="1"{checked}>
+    PDF only: have the LLM read the headline and skills (without it, the text
+    is stored as-is and the skills gaps page stays empty)</label>
+  {warning}
   <div class="full"><button class="primary">Import résumé</button></div>
 </form>
-<p class="hint">Get the ZIP from LinkedIn: <em>Settings &amp; Privacy → Data
-Privacy → Get a copy of your data</em>, tick the larger archive (it holds
-Profile, Positions, Skills), and download it. Then pick that file above —
-nothing is sent to LinkedIn; the file is read locally and stored in
-state.db.</p>"""
+<p class="hint">PDF: the text is read locally with pypdf and stored in state.db.
+Scanned PDFs without a text layer are rejected. ZIP: get it from LinkedIn —
+<em>Settings &amp; Privacy → Data Privacy → Get a copy of your data</em>, tick
+the larger archive (it holds Profile, Positions, Skills). Nothing is sent to
+LinkedIn; the file is read locally and stored in state.db.</p>"""
 
 
 def page_profile(params: dict[str, list[str]]) -> str:
@@ -43,7 +56,7 @@ def page_profile(params: dict[str, list[str]]) -> str:
 </div>
 <p class="hint">Import your LinkedIn export to re-rank the daily queue by real
 fit against your experience and personalize connection notes.</p>"""
-        return page("Résumé", "/profile", head + banner + UPLOAD_FORM)
+        return page("Résumé", "/profile", head + banner + upload_form(load_config()))
 
     text, headline, skills_json, imported_at = row
     skills = json.loads(skills_json) if skills_json else []
@@ -61,5 +74,5 @@ fit against your experience and personalize connection notes.</p>"""
             + '<section class="stage"><h2>profile text · fed to the re-rank</h2></section>'
             + f'<pre class="profiletext">{esc(text)}</pre>'
             + '<section class="stage"><h2>re-import</h2></section>'
-            + UPLOAD_FORM)
+            + upload_form(load_config()))
     return page("Résumé", "/profile", body)
