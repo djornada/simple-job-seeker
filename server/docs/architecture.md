@@ -7,8 +7,9 @@ database, and one config file. No framework, no third-party packages.
 
 ## Design constraints
 
-- **Pure standard library.** No dependencies to install or keep secure. The
-  only external moving part is an optional local Ollama server.
+- **Standard library first.** One dependency, `pypdf` (PDF résumé import),
+  managed with uv and pinned in `uv.lock`. The only external moving part is
+  an optional local Ollama server.
 - **Python 3.11+** (uses `tomllib`).
 - **Everything local.** Personal data never leaves your machine.
 - **Surgical over sweeping.** Changes are kept small and targeted.
@@ -40,7 +41,7 @@ flowchart TD
     CAP --> DB[(state.db)]
     CAP --> MD[queues/date.md]
     DB --> WEB[web UI + tracker]
-    PROF[python -m profile import] --> DB
+    PROF[uv run -m profile import] --> DB
     WEB -->|human clicks| LI[LinkedIn / Google in your browser]
 ```
 

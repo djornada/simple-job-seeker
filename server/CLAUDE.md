@@ -49,7 +49,7 @@ component (e.g. `extension/`).
   `_get` refuses LinkedIn hosts, `http_probe` returns None for them without
   a request, and the shared opener won't follow a redirect to LinkedIn.
   Add a board by dropping a module here and registering it.
-- queue_agent.py — the CLI entrypoint. Runs as `python queue_agent.py`
+- queue_agent.py — the CLI entrypoint. Runs as `uv run queue_agent.py`
   (kept a module, not a package, so cron/docs invocation is unchanged);
   holds `main` only (collect → select → optional re-rank → render →
   persist, plus the `queues/<date>.md` artifact; `--recheck` runs
@@ -151,7 +151,7 @@ component (e.g. `extension/`).
   `ACTIONS` is append-only: `STAGE_ORDER` weights are list positions, and
   `/stats` looks `connected`/`replied` up by name.
 - webapp/ — local web UI package over the same pipeline + state.db (pure
-  stdlib http.server, binds 127.0.0.1; run with `python -m webapp`). One
+  stdlib http.server, binds 127.0.0.1; run with `uv run -m webapp`). One
   concern per module (mirrors sources/ and db/): `state.py` (DB handle +
   shared build/notes/coverage state under locks), `assets.py` (CSS/tabs/
   favicon/vendored htmx bytes), `multipart.py` (the in-house upload parser — stdlib
@@ -246,11 +246,12 @@ component (e.g. `extension/`).
   data about real people).
 
 ## Conventions
-- Stdlib only, except `pypdf` (`server/requirements.txt`), used solely by
-  the PDF résumé import.
+- Stdlib only, except `pypdf` (declared in `server/pyproject.toml`, locked
+  in `uv.lock`), used solely by the PDF résumé import. Package manager is
+  uv: add deps with `uv add`, never pip.
 - Python 3.11+ (uses tomllib).
 - Surgical edits, no rewrites.
-- Tests: `cd server && python3 -m unittest discover -s tests -v` (stdlib
+- Tests: `cd server && uv run -m unittest discover -s tests -v` (stdlib
   unittest, temp state.db; PDF cases need pypdf and skip without it).
 
 ## Owner context

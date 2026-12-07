@@ -25,8 +25,8 @@ success (or explains what went wrong).
 **CLI:**
 
 ```bash
-python -m profile import ~/Downloads/Complete_LinkedInDataExport.zip
-python -m profile show     # review what was stored
+uv run -m profile import ~/Downloads/Complete_LinkedInDataExport.zip
+uv run -m profile show     # review what was stored
 ```
 
 ### What gets read
@@ -128,7 +128,7 @@ without a résumé — each feature stands on its own.
 
 ## Refreshing
 
-Re-import any time (upload again, or re-run `python -m profile import`). The new
+Re-import any time (upload again, or re-run `uv run -m profile import`). The new
 profile replaces the old one.
 
 ## Configuration
